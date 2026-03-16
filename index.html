@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SIMELAN - L'Aquaculture du Futur à Aného</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        title: ['Syne', 'sans-serif'], // Police très design pour les titres
+                    },
+                    colors: {
+                        simelan: {
+                            cyan: '#00e5ff',   /* Cyan Électrique pour les accents */
+                            blue: '#0077b6',
+                            green: '#2d6a4f',
+                            dark: '#0a0f12',   /* Fond presque noir pour le mode sombre premium */
+                            card: '#141a1f'    /* Fond des cartes */
+                        }
+                    },
+                    animation: {
+                        'blob': 'blob 7s infinite',
+                        'fade-in-up': 'fadeInUp 0.8s ease-out forwards',
+                    },
+                    keyframes: {
+                        blob: {
+                            '0%, 100%': { transform: 'translate(0px, 0px) scale(1)' },
+                            '33%': { transform: 'translate(30px, -50px) scale(1.1)' },
+                            '66%': { transform: 'translate(-20px, 20px) scale(0.9)' },
+                        },
+                        fadeInUp: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { background-color: #0a0f12; color: white; -webkit-font-smoothing: antialiased; }
+        
+        /* Effet de reveal doux au chargement */
+        .reveal { animation: fade-in-up 0.8s ease-out; }
+        
+        /* Personnalisation de la barre de défilement */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #0a0f12; }
+        ::-webkit-scrollbar-thumb { background: #141a1f; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #00e5ff; }
+
+        /* Style pour l'effet parallaxe du Héro */
+        .parallax {
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+
+        /* Thème clair */
+        .light-theme body { background-color: #ede0c8; color: #333; }
+        .light-theme .bg-simelan-dark { background-color: #e8e8e8; }
+        .light-theme .bg-simelan-card { background-color: #fff; }
+        .light-theme .text-white { color: #333; }
+        .light-theme .text-gray-300 { color: #666; }
+        .light-theme .text-gray-400 { color: #777; }
+        .light-theme .text-gray-500 { color: #888; }
+        .light-theme .text-gray-600 { color: #999; }
+        .light-theme .text-gray-700 { color: #aaa; }
+        .light-theme .border-white\/5 { border-color: #ddd; }
+        .light-theme .bg-simelan-dark\/80 { background-color: rgba(232, 232, 232, 0.8); }
+        .light-theme .backdrop-blur-sm { backdrop-filter: blur(4px); }
+        .light-theme .bg-white\/5 { background-color: rgba(255, 255, 255, 0.05); }
+        .light-theme .border-white\/10 { border-color: rgba(0, 0, 0, 0.1); }
+        .light-theme .bg-gradient-to-b { background: linear-gradient(to bottom, rgba(237, 224, 200, 0.6), rgba(237, 224, 200, 0.8), #ede0c8); }
+        .light-theme .bg-gradient-to-t { background: linear-gradient(to top, #e8e8e8, transparent, transparent); }
+        .light-theme ::-webkit-scrollbar-track { background: #ede0c8; }
+        .light-theme ::-webkit-scrollbar-thumb { background: #d0d0d0; }
+        .light-theme ::-webkit-scrollbar-thumb:hover { background: #00e5ff; }
+    </style>
+</head>
+<body>
+
+    <header class="fixed top-0 w-full z-50 bg-simelan-dark/80 backdrop-blur-sm border-b border-white/5">
+        <nav class="container mx-auto px-6 py-4 flex items-center justify-between">
+            <div class="font-title text-2xl font-800 tracking-tighter text-white">
+                SIMELAN<span class="text-simelan-cyan">.</span>
+            </div>
+            
+            <div class="hidden md:flex items-center space-x-10 text-sm uppercase tracking-widest font-medium text-gray-300">
+                <a href="index.html" class="hover:text-simelan-cyan transition-colors duration-300 relative group">
+                    Accueil
+                    <span class="absolute -bottom-1 left-0 w-0 h-px bg-simelan-cyan transition-all duration-300 group-hover:w-full"></span>
+                </a>
+
+                <a href="service.html" class="hover:text-simelan-cyan transition-colors duration-300 relative group">
+                    Services
+                    <span class="absolute -bottom-1 left-0 w-0 h-px bg-simelan-cyan transition-all duration-300 group-hover:w-full"></span>
+                </a>
+                <a href="restaurant.html" class="hover:text-simelan-cyan transition-colors duration-300 relative group">
+                    Restaurant
+                    <span class="absolute -bottom-1 left-0 w-0 h-px bg-simelan-cyan transition-all duration-300 group-hover:w-full"></span>
+                </a>
+                <a href="formation.html" class="hover:text-simelan-cyan transition-colors duration-300 relative group">
+                    Campus
+                    <span class="absolute -bottom-1 left-0 w-0 h-px bg-simelan-cyan transition-all duration-300 group-hover:w-full"></span>
+                </a>
+                <a href="tourism.html" class="hover:text-simelan-cyan transition-colors duration-300 relative group">
+                    Divertissement
+                    <span class="absolute -bottom-1 left-0 w-0 h-px bg-simelan-cyan transition-all duration-300 group-hover:w-full"></span>
+                </a>
+                <button id="theme-toggle" class="ml-4 p-2 rounded-full bg-simelan-cyan text-simelan-dark hover:bg-simelan-cyan/80 transition-colors">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+                    </svg>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <section class="relative h-screen flex items-center justify-center overflow-hidden parallax" style="background-image: url('https://img.freepik.com/photos-premium/integration-harmonieuse-elevage-poissons-ecosysteme-mangrove-vue-oiseau-concept-ecosysteme-mangroves-aquaculture-integraison-environnementale-photographie-aerienne_864588-221941.jpg?w=1060');">
+        <div class="absolute inset-0 bg-gradient-to-b from-simelan-dark/60 via-simelan-dark/80 to-simelan-dark z-10"></div>
+        
+        <div class="relative z-20 text-center px-6 reveal">
+            <h1 class="font-title text-5xl md:text-8xl lg:text-9xl font-800 tracking-tighter leading-none mb-6">
+                Cultiver<br> l'<span class="text-simelan-cyan">Avenir</span>.
+            </h1>
+            <p class="text-xl md:text-2xl text-gray-300 max-w-3xl mx-auto font-light leading-relaxed mb-12">
+                SIMELAN réinvente l'aquaculture à Aného : un écosystème durable mêlant production de pointe, écotourisme et protection de la biodiversité togolaise.
+            </p>
+            <a onclick="openVideo()" class="group inline-flex items-center space-x-3 bg-white text-simelan-dark px-10 py-4 rounded-full text-lg font-semibold hover:bg-simelan-cyan transition-all duration-300 transform hover:scale-105 cursor-pointer">
+                <span>Découvrir le Projet</span>
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" /></svg>
+            </a>
+        </div>
+        
+        <div class="absolute top-1/2 left-1/4 w-96 h-96 bg-simelan-blue/20 rounded-full mix-blend-screen filter blur-3xl animate-blob opacity-50 z-0"></div>
+    </section>
+
+    <section id="histoire" class="py-32 bg-simelan-dark">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold text-white">Notre Histoire</h2>
+                <p class="text-gray-300 mt-4 max-w-3xl mx-auto leading-relaxed">
+                    Le projet SIMELAN, dont le nom signifie « les animaux de l'eau » en langue Ewe, constitue une initiative majeure pour le développement de la filière piscicole au Togo. Lancé en avril 2021, SIMELAN a vu le jour en tant qu'une des nombreuses structures du Centre Urbain de Business et d'Entrepreneuriat (CUBE) au Togo. Sa conception et sa mise en œuvre ont été rendues possibles grâce au soutien de la Commune des Lacs 1 et à une collaboration avec divers partenaires tels que le CUBE, l'OIF, l'ONUD, la GIZ, l'ANPGF et le FAIEJ.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-simelan-card p-8 rounded-3xl border border-white/10 shadow-xl">
+                    <h3 class="font-bold text-lg mb-3 text-white">ODD 2</h3>
+                    <p class="text-gray-300">Éliminer la faim, assurer la sécurité alimentaire, améliorer la nutrition et promouvoir l'agriculture durable.</p>
+                </div>
+                <div class="bg-simelan-card p-8 rounded-3xl border border-white/10 shadow-xl">
+                    <h3 class="font-bold text-lg mb-3 text-white">ODD 5</h3>
+                    <p class="text-gray-300">Parvenir à l'égalité des sexes et autonomiser toutes les femmes et les filles.</p>
+                </div>
+                <div class="bg-simelan-card p-8 rounded-3xl border border-white/10 shadow-xl">
+                    <h3 class="font-bold text-lg mb-3 text-white">ODD 12</h3>
+                    <p class="text-gray-300">Établir des modes de consommation et de production durables.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="propos" class="py-32 bg-simelan-dark relative overflow-hidden">
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="grid md:grid-cols-12 gap-12 items-center">
+                <div class="md:col-span-6 reveal">
+                    <h2 class="text-xs font-semibold text-simelan-cyan uppercase tracking-widest mb-3">L'IMPACT LOCAL</h2>
+                    <p class="font-title text-4xl md:text-5xl font-800 tracking-tighter text-white mb-8 leading-tight">Au-delà de la production, un moteur économique.</p>
+                    <p class="text-gray-400 text-lg mb-10 leading-relaxed">
+                        Située dans la Commune des Lacs 1, SIMELAN répond au manque d'entreprises privées à Aného. Nous créons <span class="text-white font-semibold">12 emplois directs stables</span> et de nombreux emplois indirects, tout en réduisant la pression sur les ressources halieutiques locales par une approche raisonnée et un programme de réintroduction.
+                    </p>
+                </div>
+                
+                <div class="md:col-span-5 md:col-start-8 relative group reveal" style="animation-delay: 0.2s">
+                    <div class="absolute -inset-4 border border-simelan-cyan/20 rounded-2xl group-hover:inset-0 transition-all duration-500"></div>
+                    <img src="images/vicent.png" 
+                         alt="Travail dans la ferme SIMELAN" 
+                         class="relative rounded-2xl shadow-2xl w-full object-cover transform group-hover:-translate-y-2 transition-transform duration-500">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="produits" class="py-32 bg-simelan-card border-y border-white/5">
+        <div class="container mx-auto px-6 mb-20 text-center">
+            <h2 class="text-xs font-semibold text-simelan-cyan uppercase tracking-widest mb-3">NOTRE CATALOGUE</h2>
+            <p class="font-title text-5xl md:text-6xl font-800 tracking-tighter text-white">L'Excellence Halieutique.</p>
+        </div>
+        
+        <div class="container mx-auto px-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <div class="group relative bg-simelan-dark rounded-3xl overflow-hidden shadow-xl hover:shadow-simelan-cyan/10 transition-all duration-500 border border-white/5 reveal">
+                <div class="aspect-w-16 aspect-h-10 overflow-hidden relative">
+                    <img src="https://tse2.mm.bing.net/th/id/OIP._ZBNeu7VepFJfR-zzkB68wHaEu?rs=1&pid=ImgDetMain&o=7&rm=3" alt="Tilapia" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-simelan-dark via-transparent to-transparent"></div>
+                </div>
+                <div class="p-8 relative">
+                    <div class="absolute top-0 right-8 -translate-y-1/2 bg-simelan-cyan text-simelan-dark font-title text-3xl font-800 w-16 h-16 flex items-center justify-center rounded-full">01</div>
+                    <h3 class="font-title text-3xl font-800 text-white tracking-tighter mb-3">Tilapia</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed mb-6">Frais, sain, élevé dans le respect des cycles naturels pour une chair d'une qualité incomparable.</p>
+                    <a href="#contact" class="text-simelan-cyan text-xs font-bold tracking-widest uppercase flex items-center group-hover:gap-2 transition-all">
+                        <span>Commander</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 ml-1" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" /></svg>
+                    </a>
+                </div>
+            </div>
+
+            <div class="group relative bg-simelan-dark rounded-3xl overflow-hidden shadow-xl hover:shadow-simelan-cyan/10 transition-all duration-500 border border-white/5 reveal" style="animation-delay: 0.2s">
+                <div class="aspect-w-16 aspect-h-10 overflow-hidden relative">
+                    <img src="https://images.unsplash.com/photo-1559742811-822873691df8?q=80&w=600&auto=format&fit=crop" alt="Crevettes" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-simelan-dark via-transparent to-transparent"></div>
+                </div>
+                <div class="p-8 relative">
+                    <div class="absolute top-0 right-8 -translate-y-1/2 bg-simelan-cyan text-simelan-dark font-title text-3xl font-800 w-16 h-16 flex items-center justify-center rounded-full">02</div>
+                    <h3 class="font-title text-3xl font-800 text-white tracking-tighter mb-3">Crevettes</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed mb-6">Pêche durable ou élevage contrôlé, nos crevettes sont calibrées pour les plus grandes tables.</p>
+                    <a href="#contact" class="text-simelan-cyan text-xs font-bold tracking-widest uppercase flex items-center group-hover:gap-2 transition-all">
+                        <span>Commander</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 ml-1" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" /></svg>
+                    </a>
+                </div>
+            </div>
+
+            <div class="group relative bg-simelan-dark rounded-3xl overflow-hidden shadow-xl hover:shadow-simelan-cyan/10 transition-all duration-500 border border-white/5 reveal" style="animation-delay: 0.4s">
+                <div class="aspect-w-16 aspect-h-10 overflow-hidden relative">
+                    <img src="https://images.unsplash.com/photo-1594041680534-e8c8cdebd659?q=80&w=600&auto=format&fit=crop" alt="Transformation" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-simelan-dark via-transparent to-transparent"></div>
+                </div>
+                <div class="p-8 relative">
+                    <div class="absolute top-0 right-8 -translate-y-1/2 bg-simelan-cyan text-simelan-dark font-title text-3xl font-800 w-16 h-16 flex items-center justify-center rounded-full">03</div>
+                    <h3 class="font-title text-3xl font-800 text-white tracking-tighter mb-3">Transformation</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed mb-6">Huîtres, crabes et notre gamme agroalimentaire transformée avec soin à Aného.</p>
+                    <a href="#contact" class="text-simelan-cyan text-xs font-bold tracking-widest uppercase flex items-center group-hover:gap-2 transition-all">
+                        <span>Découvrir</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 ml-1" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" /></svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="vision" class="relative py-40 bg-simelan-dark overflow-hidden">
+        <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?q=80&w=1920&auto=format&fit=crop" alt="Ecotourisme" class="absolute inset-0 w-full h-full object-cover opacity-20 z-0">
+        
+        <div class="container mx-auto px-6 relative z-10 text-center reveal">
+            <h2 class="text-xs font-semibold text-simelan-cyan uppercase tracking-widest mb-3">UNE FERME INTÉGRÉE</h2>
+            <p class="font-title text-4xl md:text-6xl font-800 tracking-tighter text-white mb-10 max-w-4xl mx-auto leading-tight">Biotechnologies, Formation, Écotourisme.</p>
+            <p class="text-xl text-gray-300 max-w-2xl mx-auto leading-relaxed mb-16 font-light">
+                Nous créons un écosystème complet. De l'école pratique en biotechnologies appliquées à la chaîne de valeur agroalimentaire, en passant par la protection des mangroves et nos restaurants à Aného et Lomé.
+            </p>
+            
+            <div class="flex flex-wrap justify-center gap-6">
+                <div class="bg-white/5 backdrop-blur-sm border border-white/10 px-8 py-4 rounded-full text-white font-medium">🔬 Biotechnologies</div>
+                <div class="bg-white/5 backdrop-blur-sm border border-white/10 px-8 py-4 rounded-full text-white font-medium">🎓 Formation</div>
+                <div class="bg-white/5 backdrop-blur-sm border border-white/10 px-8 py-4 rounded-full text-white font-medium">🌿 Écotourisme</div>
+                <div class="bg-white/5 backdrop-blur-sm border border-white/10 px-8 py-4 rounded-full text-white font-medium">🍽️ Restauration</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 bg-simelan-card border-t border-white/5">
+        <div class="container mx-auto px-6 text-center">
+            <h3 class="text-xs font-semibold text-gray-500 uppercase tracking-widest mb-12">Ils croient en notre vision</h3>
+            <div class="flex flex-wrap justify-center items-center gap-x-16 gap-y-8 opacity-40">
+                <span class="font-title text-2xl font-800 text-gray-400">CUBE</span>
+                <span class="font-title text-2xl font-800 text-gray-400">OIF</span>
+                <span class="font-title text-2xl font-800 text-gray-400">ONUD</span>
+                <span class="font-title text-2xl font-800 text-gray-400">GIZ</span>
+                <span class="font-title text-2xl font-800 text-gray-400">ANPGF</span>
+                <span class="font-title text-2xl font-800 text-gray-400">FAIEJ</span>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contact" class="bg-simelan-dark text-gray-400 py-24 border-t border-white/5">
+        <div class="container mx-auto px-6 grid md:grid-cols-4 gap-12 text-sm leading-relaxed">
+            <div class="md:col-span-1">
+                <div class="font-title text-3xl font-800 text-white tracking-tighter mb-4">
+                    SIMELAN<span class="text-simelan-cyan">.</span>
+                </div>
+                <p class="mb-2">Aného, Commune des Lacs 1, Togo.</p>
+                <p class="text-xs text-gray-600">Projet démarré en Avril 2021.</p>
+            </div>
+            
+            <div>
+                <h4 class="font-semibold text-white uppercase tracking-wider mb-4 text-xs">Navigation</h4>
+                <ul class="space-y-2">
+                    <li><a href="#propos" class="hover:text-simelan-cyan">Le Projet</a></li>
+                    <li><a href="#produits" class="hover:text-simelan-cyan">La Production</a></li>
+                    <li><a href="#vision" class="hover:text-simelan-cyan">L'Écosystème</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="font-semibold text-white uppercase tracking-wider mb-4 text-xs">Contact</h4>
+                <p>contact@simelan.tg</p>
+                <p>+228 XX XX XX XX</p>
+            </div>
+
+            <div class="bg-simelan-card p-6 rounded-2xl border border-white/5">
+                <h4 class="font-semibold text-white mb-3">Investisseurs</h4>
+                <p class="text-2xl font-title font-800 text-simelan-cyan">TRI: 24%</p>
+                <p class="text-xs mt-1">Rentabilité financière nette éprouvée.</p>
+            </div>
+        </div>
+        <div class="container mx-auto px-6 mt-16 pt-8 border-t border-white/5 text-center text-xs text-gray-700">
+            &copy; 2024 SIMELAN. Designed for Impact.
+        </div>
+    </footer>
+
+    <div id="video-modal" class="fixed inset-0 bg-black bg-opacity-75 hidden z-50 flex items-center justify-center p-4">
+        <div class="bg-simelan-dark p-6 rounded-2xl max-w-5xl w-full relative">
+            <button onclick="closeVideo()" class="absolute top-4 right-4 text-white text-2xl font-bold hover:text-simelan-cyan">&times;</button>
+            <iframe width="100%" height="400" src="https://www.youtube.com/embed/l0lO2YZ_0mo?autoplay=1&mute=1" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        </div>
+    </div>
+
+    <script>
+        const themeToggle = document.getElementById('theme-toggle');
+        themeToggle.addEventListener('click', () => {
+            document.body.classList.toggle('light-theme');
+        });
+
+        function openVideo() {
+            document.getElementById('video-modal').classList.remove('hidden');
+        }
+
+        function closeVideo() {
+            document.getElementById('video-modal').classList.add('hidden');
+        }
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate-fade-in-up');
+                    entry.target.style.opacity = 1; // Assure la visibilité après animation
+                }
+            });
+        }, { threshold: 0.1 }); // Se déclenche quand 10% de l'élément est visible
+
+        document.querySelectorAll('.reveal').forEach((el) => {
+            el.style.opacity = 0; // Cache initialement les éléments
+            observer.observe(el);
+        });
+    </script>
+
+</body>
+</html>

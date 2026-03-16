@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Services - SIMELAN L'Écosystème</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'], title: ['Syne', 'sans-serif'] },
+                    colors: {
+                        simelan: {
+                            cyan: '#00e5ff',
+                            blue: '#0077b6',
+                            dark: '#0a0f12',
+                            card: '#141a1f',
+                            lightBg: '#f4f7f6'
+                        }
+                    },
+                    animation: { 'fade-in-up': 'fadeInUp 0.8s ease-out forwards' },
+                    keyframes: {
+                        fadeInUp: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { background-color: #0a0f12; color: white; -webkit-font-smoothing: antialiased; }
+        
+        /* Effet de reveal doux au chargement */
+        .reveal { animation: fade-in-up 0.8s ease-out; }
+        
+        /* Personnalisation de la barre de défilement */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #0a0f12; }
+        ::-webkit-scrollbar-thumb { background: #141a1f; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #00e5ff; }
+
+        /* Thème clair */
+        .light-theme body { background-color: #ede0c8; color: #333; }
+        .light-theme .bg-simelan-dark { background-color: #e8e8e8; }
+        .light-theme .bg-simelan-card { background-color: #fff; }
+        .light-theme .text-white { color: #333; }
+        .light-theme .text-gray-300 { color: #666; }
+        .light-theme .text-gray-400 { color: #777; }
+        .light-theme .text-gray-500 { color: #888; }
+        .light-theme .text-gray-600 { color: #999; }
+        .light-theme .text-gray-700 { color: #aaa; }
+        .light-theme .border-white\/5 { border-color: #ddd; }
+        .light-theme .bg-simelan-dark\/80 { background-color: rgba(232, 232, 232, 0.8); }
+        .light-theme .backdrop-blur-sm { backdrop-filter: blur(4px); }
+        .light-theme .bg-white\/5 { background-color: rgba(255, 255, 255, 0.05); }
+        .light-theme .border-white\/10 { border-color: rgba(0, 0, 0, 0.1); }
+        .light-theme .bg-gradient-to-b { background: linear-gradient(to bottom, rgba(237, 224, 200, 0.6), rgba(237, 224, 200, 0.8), #ede0c8); }
+        .light-theme .bg-gradient-to-t { background: linear-gradient(to top, #e8e8e8, transparent, transparent); }
+        .light-theme ::-webkit-scrollbar-track { background: #ede0c8; }
+        .light-theme ::-webkit-scrollbar-thumb { background: #d0d0d0; }
+        .light-theme ::-webkit-scrollbar-thumb:hover { background: #00e5ff; }
+    </style>
+</head>
+<body>
+
+    <header class="fixed top-0 w-full z-50 bg-simelan-dark/80 backdrop-blur-sm border-b border-white/5">
+        <nav class="container mx-auto px-6 py-4 flex items-center justify-between">
+            <a href="index.html" class="font-title text-2xl font-800 tracking-tighter">SIMELAN<span class="text-simelan-cyan">.</span></a>
+            
+            <div class="hidden md:flex items-center space-x-10 text-xs uppercase tracking-widest font-bold">
+
+                <a href="index.html" class="hover:text-simelan-cyan transition">Accueil</a>
+                <a href="service.html" class="hover:text-simelan-cyan transition">Services</a>
+                <a href="restaurant.html" class="hover:text-simelan-cyan transition">Restaurant</a>
+                <a href="formation.html" class="hover:text-simelan-cyan transition">Campus</a>
+                <a href="tourism.html" class="hover:text-simelan-cyan transition">Divertissement</a>
+                <button id="theme-toggle" class="ml-4 p-2 rounded-full bg-simelan-cyan text-simelan-dark hover:bg-simelan-cyan/80 transition-colors">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+                    </svg>
+                </button>
+            </div>
+
+            <button onclick="toggleMenu()" class="md:hidden p-2"><svg class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" /></svg></button>
+        </nav>
+        <div id="mobile-menu" class="fixed inset-0 bg-simelan-dark z-[-1] flex flex-col items-center justify-center space-y-8 transform -translate-y-full md:hidden">
+            <a href="index.html" onclick="toggleMenu()" class="font-title text-3xl">Accueil</a>
+            <a href="service.html" onclick="toggleMenu()" class="font-title text-3xl">Services</a>
+            <a href="restaurant.html" onclick="toggleMenu()" class="font-title text-3xl">Restaurant</a>
+            <a href="formation.html" onclick="toggleMenu()" class="font-title text-3xl">Campus</a>
+            <a href="tourism.html" onclick="toggleMenu()" class="font-title text-3xl">Divertissement</a>
+        </div>
+    </header>
+
+<section id="gastronomie" class="relative min-h-[80vh] flex items-center justify-center overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?q=80&w=1920&auto=format&fit=crop" alt="Restaurant de luxe" class="w-full h-full object-cover opacity-40">
+            <div class="absolute inset-0 bg-gradient-to-b from-simelan-dark via-transparent to-simelan-dark"></div>
+        </div>
+
+        <div class="container mx-auto px-6 relative z-10 text-center reveal">
+            <span class="text-simelan-cyan font-bold tracking-[0.3em] text-xs uppercase mb-4 block">Expérience Culinaire</span>
+            <h1 class="font-title text-6xl md:text-8xl font-800 tracking-tighter mb-6">L'Art de la<br><span class="text-simelan-cyan">Table Bleue.</span></h1>
+            <p class="text-gray-300 max-w-2xl mx-auto text-lg font-light leading-relaxed">
+                Une cuisine authentique où chaque ingrédient raconte l'histoire de notre terroir. Du Tilapia fumé aux crevettes royales, vivez la fraîcheur absolue face à la lagune.
+            </p>
+        </div>
+    </section>
+
+    <section class="py-24 bg-simelan-card light:bg-white transition-colors">
+        <div class="container mx-auto px-6">
+            <div class="grid md:grid-cols-2 gap-16 items-center">
+                <div class="reveal">
+                    <h2 class="font-title text-4xl font-800 mb-6 uppercase tracking-tighter">De la Ferme à l'Assiette</h2>
+                    <p class="text-gray-400 light:text-gray-600 mb-6 leading-relaxed">
+                        Chez SIMELAN, la traçabilité n'est pas un concept, c'est une promesse. Nos poissons et crustacés sont récoltés le matin même dans nos bassins pour être sublimés par nos chefs quelques heures plus tard.
+                    </p>
+                    <div class="space-y-4">
+                        <div class="flex items-center gap-4">
+                            <div class="h-1 w-10 bg-simelan-cyan"></div>
+                            <span class="text-sm font-bold uppercase tracking-widest">Produits 100% Bio-Sourcés</span>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <div class="h-1 w-10 bg-simelan-cyan"></div>
+                            <span class="text-sm font-bold uppercase tracking-widest">Recettes Traditionnelles Revisitées</span>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <div class="h-1 w-10 bg-simelan-cyan"></div>
+                            <span class="text-sm font-bold uppercase tracking-widest">Cadre Éco-Responsable</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-4 reveal">
+                    <img src="https://tse2.mm.bing.net/th/id/OIP._ZBNeu7VepFJfR-zzkB68wHaEu?rs=1&pid=ImgDetMain&o=7&rm=3" class="rounded-2xl h-64 w-full object-cover transform translate-y-8" alt="Poisson Frais">
+                    <img src="images/poisson3.jpg" class="rounded-2xl h-64 w-full object-cover" alt="Plat cuisiné">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 bg-simelan-dark transition-colors">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16 reveal">
+                <h2 class="font-title text-4xl md:text-5xl font-800 uppercase tracking-tighter">Nos Incontournables</h2>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-12">
+                <div class="reveal group">
+                    <div class="overflow-hidden rounded-3xl mb-6">
+                        <img src="https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?q=80&w=600" class="w-full h-64 object-cover group-hover:scale-110 transition duration-700" alt="Plat">
+                    </div>
+                    <div class="flex justify-between items-center mb-2">
+                        <h3 class="font-title text-2xl font-800">Tilapia Braisé Royale</h3>
+                        <span class="text-simelan-cyan font-bold font-mono">.000 FCFA</span>
+                    </div>
+                    <p class="text-gray-500 text-sm">Accompagné de pâte de mil artisanal et d'une purée de piment vert de la ferme.</p>
+                </div>
+
+                <div class="reveal group" style="animation-delay: 0.1s">
+                    <div class="overflow-hidden rounded-3xl mb-6">
+                        <img src="https://images.unsplash.com/photo-1559742811-822873691df8?q=80&w=600" class="w-full h-64 object-cover group-hover:scale-110 transition duration-700" alt="Plat">
+                    </div>
+                    <div class="flex justify-between items-center mb-2">
+                        <h3 class="font-title text-2xl font-800">Gambas à la Mangrove</h3>
+                        <span class="text-simelan-cyan font-bold font-mono">.000 FCFA</span>
+                    </div>
+                    <p class="text-gray-500 text-sm">Flambées aux épices locales et citronnelle sauvage d'Aného.</p>
+                </div>
+
+                <div class="reveal group" style="animation-delay: 0.2s">
+                    <div class="overflow-hidden rounded-3xl mb-6">
+                        <img src="https://images.unsplash.com/photo-1544025162-d76694265947?q=80&w=600" class="w-full h-64 object-cover group-hover:scale-110 transition duration-700" alt="Plat">
+                    </div>
+                    <div class="flex justify-between items-center mb-2">
+                        <h3 class="font-title text-2xl font-800">Plateau Océanide</h3>
+                        <span class="text-simelan-cyan font-bold font-mono">.000 FCFA</span>
+                    </div>
+                    <p class="text-gray-500 text-sm">Sélection du chef : Crabes, huîtres de lagune et brochettes de capitaine.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 bg-simelan-cyan text-simelan-dark">
+        <div class="container mx-auto px-6">
+            <div class="max-w-4xl mx-auto bg-simelan-dark text-white p-8 md:p-16 rounded-[3rem] shadow-2xl reveal">
+                <div class="text-center mb-10">
+                    <h2 class="font-title text-4xl font-800 mb-4 uppercase">Réserver une Table</h2>
+                    <p class="text-gray-400">Pour un déjeuner d'affaires ou un dîner romantique au bord de l'eau.</p>
+                </div>
+                
+                <form class="grid md:grid-cols-2 gap-6">
+                    <div class="space-y-2">
+                        <label class="text-xs uppercase font-bold tracking-widest text-simelan-cyan">Nom complet</label>
+                        <input type="text" placeholder="Votre nom" class="w-full bg-simelan-card border border-white/10 p-4 rounded-xl focus:border-simelan-cyan outline-none transition">
+                    </div>
+                    <div class="space-y-2">
+                        <label class="text-xs uppercase font-bold tracking-widest text-simelan-cyan">Nombre de convives</label>
+                        <select class="w-full bg-simelan-card border border-white/10 p-4 rounded-xl focus:border-simelan-cyan outline-none transition">
+                            <option>1 à 2 personnes</option>
+                            <option>3 à 5 personnes</option>
+                            <option>6+ personnes (Groupe)</option>
+                        </select>
+                    </div>
+                    <div class="space-y-2">
+                        <label class="text-xs uppercase font-bold tracking-widest text-simelan-cyan">Date souhaitée</label>
+                        <input type="date" class="w-full bg-simelan-card border border-white/10 p-4 rounded-xl focus:border-simelan-cyan outline-none transition">
+                    </div>
+                    <div class="space-y-2">
+                        <label class="text-xs uppercase font-bold tracking-widest text-simelan-cyan">Emplacement</label>
+                        <select class="w-full bg-simelan-card border border-white/10 p-4 rounded-xl focus:border-simelan-cyan outline-none transition">
+                            <option>Terrasse Lagunaire (Extérieur)</option>
+                            <option>Salle Climatisée (Privée)</option>
+                            <option>Jardin Éco-responsable</option>
+                        </select>
+                    </div>
+                    <button class="md:col-span-2 bg-simelan-cyan text-simelan-dark font-bold py-4 rounded-xl uppercase tracking-widest hover:bg-white transition duration-300">Confirmer ma demande de réservation</button>
+                </form>
+            </div>
+        </div>
+    </section>
+    
+    <footer id="contact" class="py-20 border-t border-white/5 text-center">
+        <div class="container mx-auto px-6">
+            <h2 class="font-title text-4xl font-800 mb-8">Prêt à collaborer ?</h2>
+            <div class="flex flex-col md:flex-row justify-center gap-6">
+                <a href="mailto:contact@simelan.tg" class="bg-white text-black px-10 py-4 rounded-full font-bold">Nous écrire</a>
+                <a href="tel:+22800000000" class="border border-white/20 px-10 py-4 rounded-full font-bold">Appeler le centre</a>
+            </div>
+            <p class="mt-12 text-gray-600 text-xs tracking-widest uppercase">&copy; 2024 SIMELAN - Designed for Impact.</p>
+        </div>
+    </footer>
+
+    <script>
+        const themeToggle = document.getElementById('theme-toggle');
+        themeToggle.addEventListener('click', () => {
+            document.body.classList.toggle('light-theme');
+        });
+
+        function toggleMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('-translate-y-full');
+            menu.classList.toggle('translate-y-0');
+        }
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate-fade-in-up');
+                    entry.target.style.opacity = 1;
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+    </script>
+</body>
+</html>

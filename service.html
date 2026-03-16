@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Services - SIMELAN L'Écosystème</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'], title: ['Syne', 'sans-serif'] },
+                    colors: {
+                        simelan: {
+                            cyan: '#00e5ff',
+                            blue: '#0077b6',
+                            dark: '#0a0f12',
+                            card: '#141a1f',
+                            lightBg: '#f4f7f6'
+                        }
+                    },
+                    animation: { 'fade-in-up': 'fadeInUp 0.8s ease-out forwards' },
+                    keyframes: {
+                        fadeInUp: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { background-color: #0a0f12; color: white; -webkit-font-smoothing: antialiased; }
+        
+        /* Effet de reveal doux au chargement */
+        .reveal { animation: fade-in-up 0.8s ease-out; }
+        
+        /* Personnalisation de la barre de défilement */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #0a0f12; }
+        ::-webkit-scrollbar-thumb { background: #141a1f; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #00e5ff; }
+
+        /* Thème clair */
+        .light-theme body { background-color: #ede0c8; color: #333; }
+        .light-theme .bg-simelan-dark { background-color: #e8e8e8; }
+        .light-theme .bg-simelan-card { background-color: #fff; }
+        .light-theme .text-white { color: #333; }
+        .light-theme .text-gray-300 { color: #666; }
+        .light-theme .text-gray-400 { color: #777; }
+        .light-theme .text-gray-500 { color: #888; }
+        .light-theme .text-gray-600 { color: #999; }
+        .light-theme .text-gray-700 { color: #aaa; }
+        .light-theme .border-white\/5 { border-color: #ddd; }
+        .light-theme .bg-simelan-dark\/80 { background-color: rgba(232, 232, 232, 0.8); }
+        .light-theme .backdrop-blur-sm { backdrop-filter: blur(4px); }
+        .light-theme .bg-white\/5 { background-color: rgba(255, 255, 255, 0.05); }
+        .light-theme .border-white\/10 { border-color: rgba(0, 0, 0, 0.1); }
+        .light-theme .bg-gradient-to-b { background: linear-gradient(to bottom, rgba(237, 224, 200, 0.6), rgba(237, 224, 200, 0.8), #ede0c8); }
+        .light-theme .bg-gradient-to-t { background: linear-gradient(to top, #e8e8e8, transparent, transparent); }
+        .light-theme ::-webkit-scrollbar-track { background: #ede0c8; }
+        .light-theme ::-webkit-scrollbar-thumb { background: #d0d0d0; }
+        .light-theme ::-webkit-scrollbar-thumb:hover { background: #00e5ff; }
+    </style>
+</head>
+<body>
+
+    <header class="fixed top-0 w-full z-50 bg-simelan-dark/80 backdrop-blur-sm border-b border-white/5">
+        <nav class="container mx-auto px-6 py-4 flex items-center justify-between">
+            <a href="index.html" class="font-title text-2xl font-800 tracking-tighter">SIMELAN<span class="text-simelan-cyan">.</span></a>
+            
+            <div class="hidden md:flex items-center space-x-10 text-xs uppercase tracking-widest font-bold">
+
+                <a href="index.html" class="hover:text-simelan-cyan transition">Accueil</a>
+                <a href="service.html" class="hover:text-simelan-cyan transition">Services</a>
+                <a href="restaurant.html" class="hover:text-simelan-cyan transition">Restaurant</a>
+                <a href="formation.html" class="hover:text-simelan-cyan transition">Campus</a>
+                <a href="tourism.html" class="hover:text-simelan-cyan transition">Divertissement</a>
+                <button id="theme-toggle" class="ml-4 p-2 rounded-full bg-simelan-cyan text-simelan-dark hover:bg-simelan-cyan/80 transition-colors">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+                    </svg>
+                </button>
+            </div>
+
+            <button onclick="toggleMenu()" class="md:hidden p-2"><svg class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" /></svg></button>
+        </nav>
+        <div id="mobile-menu" class="fixed inset-0 bg-simelan-dark z-[-1] flex flex-col items-center justify-center space-y-8 transform -translate-y-full md:hidden">
+            <a href="index.html" onclick="toggleMenu()" class="font-title text-3xl">Accueil</a>
+            <a href="service.html" onclick="toggleMenu()" class="font-title text-3xl">Services</a>
+            <a href="restaurant.html" onclick="toggleMenu()" class="font-title text-3xl">Restaurant</a>
+            <a href="formation.html" onclick="toggleMenu()" class="font-title text-3xl">Campus</a>
+            <a href="tourism.html" onclick="toggleMenu()" class="font-title text-3xl">Divertissement</a>
+        </div>
+    </header>
+
+    <section class="pt-40 pb-20 px-6 ">
+        <div class="container mx-auto text-center reveal">
+            <h1 class="font-title text-5xl md:text-8xl font-800 tracking-tighter mb-6 uppercase">Nos <span class="text-simelan-cyan">Expertises</span></h1>
+            <p class="text-gray-400 max-w-2xl mx-auto text-lg md:text-xl font-light">Plus qu'une ferme, un centre d'excellence intégré dédié à la formation, à la gastronomie et aux échanges professionnels.</p>
+        </div>
+    </section>
+
+    <section id="formations" class="py-24 bg-simelan-card border-y border-white/5 transition-colors">
+        <div class="container mx-auto px-6">
+            <div class="grid md:grid-cols-2 gap-16 items-center">
+                <div class="reveal">
+                    <span class="text-simelan-cyan font-bold tracking-widest text-xs uppercase">Centre de Savoir</span>
+                    <h2 class="font-title text-4xl md:text-5xl font-800 mt-4 mb-8">Formations en Biotechnologies.</h2>
+                    <ul class="space-y-6 text-gray-400">
+                        <li class="flex items-start gap-4">
+                            <span class="bg-simelan-cyan/10 text-simelan-cyan p-2 rounded-lg">🔬</span>
+                            <div><strong class="text-white">Aquaculture Moderne :</strong> Apprenez les techniques d'élevage intensif et durable du Tilapia et des crevettes.</div>
+                        </li>
+                        <li class="flex items-start gap-4">
+                            <span class="bg-simelan-cyan/10 text-simelan-cyan p-2 rounded-lg">🌱</span>
+                            <div><strong class="text-white">Transformation Agro :</strong> Maîtrisez la chaîne de valeur : conservation, fumage aux normes ISO et packaging.</div>
+                        </li>
+                        <li class="flex items-start gap-4">
+                            <span class="bg-simelan-cyan/10 text-simelan-cyan p-2 rounded-lg">📈</span>
+                            <div><strong class="text-white">Gestion de Projet :</strong> Entrepreneuriat halieutique pour les jeunes porteurs de projets locaux.</div>
+                        </li>
+                    </ul>
+                </div>
+                <div class="relative reveal shadow-2xl rounded-3xl overflow-hidden group">
+                    <img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?q=80&w=800" alt="Formation" class="w-full group-hover:scale-105 transition duration-700">
+                    <div class="absolute bottom-6 left-6 bg-simelan-dark/90 p-4 rounded-xl border border-white/10 backdrop-blur-sm">
+                        <p class="text-simelan-cyan font-bold text-xl">+500</p>
+                        <p class="text-xs uppercase">Apprenants certifiés</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="gastronomie" class="py-24 transition-colors">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16 reveal">
+                <span class="text-simelan-cyan font-bold tracking-widest text-xs uppercase">De la Ferme à l'Assiette</span>
+                <h2 class="font-title text-4xl md:text-6xl font-800 mt-4">Expérience Gastronomique.</h2>
+            </div>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-simelan-card p-8 rounded-3xl border border-white/5 reveal">
+                    <h3 class="font-title text-2xl font-800 mb-4">Poisson 1</h3>
+                    <p class="text-sm text-gray-400 mb-6">Goûtez notre poisson frais pêché le matin même et préparé avec soin par nos chefs.</p>
+                    <img src="images/poisson1.jpg" class="rounded-2xl w-full h-48 object-cover opacity-80" alt="Poisson frais">
+                </div>
+                <div class="bg-simelan-card p-8 rounded-3xl border border-white/5 reveal" style="animation-delay: 0.2s">
+                    <h3 class="font-title text-2xl font-800 mb-4">Poisson 3</h3>
+                    <p class="text-sm text-gray-400 mb-6">Un service express pour emporter nos meilleures recettes de poissons grillés.</p>
+                    <img src="images/poisson3.jpg" class="rounded-2xl w-full h-48 object-cover opacity-80" alt="Poisson grillé">
+                </div>
+                <div class="bg-simelan-cyan p-8 rounded-3xl text-simelan-dark reveal" style="animation-delay: 0.4s">
+                    <h3 class="font-title text-2xl font-800 mb-4">Poisson 4</h3>
+                    <p class="text-sm font-medium mb-6">Privatisez votre expérience culinaire autour de nos plats de poissons, servis dans un cadre intimiste.</p>
+                    <img src="images/poisson4.jpg" class="rounded-2xl w-full h-48 object-cover mb-4" alt="Repas privé">
+                    <a href="restaurant.html" class="block w-full bg-simelan-dark text-white py-3 rounded-xl font-bold uppercase text-xs tracking-widest text-center hover:bg-simelan-cyan hover:text-simelan-dark transition-colors">Réserver une table</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="evenements" class="py-24 bg-simelan-dark relative overflow-hidden transition-colors">
+        <div class="container mx-auto px-6 grid md:grid-cols-12 gap-12 items-center">
+            <div class="md:col-span-5 order-2 md:order-1 reveal">
+                <img src="https://images.unsplash.com/photo-1431540015161-0bf868a2d407?q=80&w=800" class="rounded-3xl shadow-2xl" alt="Salle de conférence">
+            </div>
+            <div class="md:col-span-7 order-1 md:order-2 reveal">
+                <span class="text-simelan-cyan font-bold tracking-widest text-xs uppercase">Business & Networking</span>
+                <h2 class="font-title text-4xl md:text-5xl font-800 mt-4 mb-6">Location d'Espaces Professionnels.</h2>
+                <p class="text-gray-400 mb-8 text-lg">Nos salles de conférence à Aného offrent un cadre moderne et inspirant pour vos séminaires, conseils d'administration ou ateliers de travail.</p>
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="border border-white/10 p-4 rounded-2xl">
+                        <p class="font-bold text-white uppercase text-xs">Capacité</p>
+                        <p class="text-gray-400">Jusqu'à 100 personnes</p>
+                    </div>
+                    <div class="border border-white/10 p-4 rounded-2xl">
+                        <p class="font-bold text-white uppercase text-xs">Équipement</p>
+                        <p class="text-gray-400">Fibre optique & Projection 4K</p>
+                    </div>
+                </div>
+                <a href="#contact" class="inline-block mt-10 text-simelan-cyan border-b-2 border-simelan-cyan pb-2 font-bold hover:tracking-widest transition-all">Demander un devis personnalisé →</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="tourisme" class="relative min-h-screen flex items-center justify-center overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1590424616223-9565b93998b4?q=80&w=1920&auto=format&fit=crop" alt="Mangroves Aného" class="w-full h-full object-cover opacity-50">
+            <div class="absolute inset-0 bg-gradient-to-t from-simelan-dark via-simelan-dark/20 to-simelan-dark"></div>
+        </div>
+
+        <div class="container mx-auto px-6 relative z-10 text-center reveal">
+            <span class="text-simelan-cyan font-bold tracking-[0.4em] text-xs uppercase mb-6 block">Immersion Nature</span>
+            <h1 class="font-title text-6xl md:text-8xl lg:text-9xl font-800 tracking-tighter mb-8 uppercase">L'Appel de la <br><span class="text-simelan-cyan">Lagune.</span></h1>
+            <p class="text-gray-300 max-w-3xl mx-auto text-xl font-light leading-relaxed mb-12">
+                Évadez-vous dans les sanctuaires de mangroves d'Aného. Une parenthèse suspendue entre terre et eau, conçue par <strong>CUBE</strong> pour les amoureux de sérénité.
+            </p>
+            <a href="#activites" class="inline-block border-2 border-white/20 hover:border-simelan-cyan px-10 py-4 rounded-full font-bold uppercase text-sm tracking-widest transition-all">Explorer les parcours</a>
+        </div>
+    </section>
+
+    <section id="activites" class="py-32 bg-simelan-card transition-colors">
+        <div class="container mx-auto px-6">
+            <div class="grid md:grid-cols-2 gap-20 items-center">
+                <div class="reveal">
+                    <span class="text-simelan-cyan font-bold text-xs uppercase tracking-widest">Le concept "Catch & Cook"</span>
+                    <h2 class="font-title text-4xl md:text-5xl font-800 mt-4 mb-8 leading-tight">De votre ligne <br>à votre assiette.</h2>
+                    <p class="text-gray-400 mb-8 text-lg leading-relaxed">
+                        Vivez l'adrénaline de la pêche artisanale. Accompagné de nos guides, lancez votre ligne dans nos zones réservées. Une fois votre prise sortie de l'eau, nos chefs vous attendent en cuisine pour la préparer selon vos goûts. 
+                    </p>
+                    
+                    <div class="space-y-6">
+                        <div class="flex gap-6 items-start">
+                            <div class="w-12 h-12 shrink-0 bg-simelan-dark rounded-full flex items-center justify-center text-simelan-cyan font-bold border border-simelan-cyan/30">01</div>
+                            <div>
+                                <h4 class="font-bold text-xl mb-1 uppercase">Pêche Assistée</h4>
+                                <p class="text-sm text-gray-500">Matériel fourni et initiation pour les débutants et les enfants.</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-6 items-start">
+                            <div class="w-12 h-12 shrink-0 bg-simelan-dark rounded-full flex items-center justify-center text-simelan-cyan font-bold border border-simelan-cyan/30">02</div>
+                            <div>
+                                <h4 class="font-bold text-xl mb-1 uppercase">Atelier Culinaire</h4>
+                                <p class="text-sm text-gray-500">Apprenez à griller votre poisson avec les épices secrètes d'Aného.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="relative reveal">
+                    <div class="absolute -top-10 -right-10 w-64 h-64 bg-simelan-cyan/10 rounded-full blur-3xl animate-blob"></div>
+                    <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/30/77/ad/f5/vue-sur-la-lagune-du.jpg?w=1400&h=-1&s=1" class="relative z-10 rounded-[2rem] shadow-2xl grayscale hover:grayscale-0 transition duration-700" alt="Pêcheur">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-32 bg-simelan-dark relative overflow-hidden">
+        <div class="container mx-auto px-6 text-center reveal">
+            <h2 class="font-title text-4xl md:text-6xl font-800 mb-16 uppercase tracking-tighter">Nos Circuits Découverte</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-white/5 backdrop-blur-md p-10 rounded-[2.5rem] border border-white/5 hover:bg-white/10 transition-all group">
+                    <img src="images/image%201.jpg" alt="Balade Mystique" class="w-full h-44 object-cover rounded-2xl mb-6" />
+                    <h3 class="font-title text-2xl font-800 mb-4">La Balade Mystique</h3>
+                    <p class="text-gray-400 text-sm mb-6">1h30 de pirogue au cœur des racines entrelacées. Observation des oiseaux rares et silence absolu.</p>
+                    <span class="text-simelan-cyan font-bold">000 FCFA / pers.</span>
+                </div>
+
+                <div class="bg-white/5 backdrop-blur-md p-10 rounded-[2.5rem] border border-white/5 hover:bg-white/10 transition-all group">
+                    <img src="images/image2.jpg" alt="Coucher de Soleil" class="w-full h-44 object-cover rounded-2xl mb-6" />
+                    <h3 class="font-title text-2xl font-800 mb-4">Coucher de Soleil</h3>
+                    <p class="text-gray-400 text-sm mb-6">Le moment magique où le ciel d'Aného s'embrase. Idéal pour les photographes et les couples.</p>
+                    <span class="text-simelan-cyan font-bold">000 FCFA / pers.</span>
+                </div>
+
+                <div class="bg-simelan-cyan p-10 rounded-[2.5rem] text-simelan-dark group shadow-2xl shadow-simelan-cyan/20">
+                    <img src="images/image3.jpg" alt="Journée Détente" class="w-full h-44 object-cover rounded-2xl mb-6" />
+                    <h3 class="font-title text-2xl font-800 mb-4 uppercase">Journée Détente</h3>
+                    <p class="text-simelan-dark/80 text-sm mb-6">Le pack complet : Tour de lagune + Pêche + Déjeuner royal + Temps de repos en hamac.</p>
+                    <span class="font-800 text-2xl">000 FCFA</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 bg-simelan-card">
+        <div class="container mx-auto px-6 text-center reveal">
+            <blockquote class="font-title text-3xl md:text-5xl font-800 text-white italic leading-tight">
+                "On ne vient pas à Simelan pour simplement visiter, <br>on vient pour respirer à nouveau."
+            </blockquote>
+            <p class="mt-8 text-simelan-cyan font-bold tracking-widest uppercase text-xs">— La Vision CUBE pour l'Écotourisme</p>
+        </div>
+    </section>
+
+    <footer id="contact" class="py-20 border-t border-white/5 text-center">
+        <div class="container mx-auto px-6">
+            <h2 class="font-title text-4xl font-800 mb-8">Prêt à collaborer ?</h2>
+            <div class="flex flex-col md:flex-row justify-center gap-6">
+                <a href="mailto:contact@simelan.tg" class="bg-white text-black px-10 py-4 rounded-full font-bold">Nous écrire</a>
+                <a href="tel:+22800000000" class="border border-white/20 px-10 py-4 rounded-full font-bold">Appeler le centre</a>
+            </div>
+            <p class="mt-12 text-gray-600 text-xs tracking-widest uppercase">&copy; 2024 SIMELAN - Designed for Impact.</p>
+        </div>
+    </footer>
+
+    <script>
+        const themeToggle = document.getElementById('theme-toggle');
+        themeToggle.addEventListener('click', () => {
+            document.body.classList.toggle('light-theme');
+        });
+
+        function toggleMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('-translate-y-full');
+            menu.classList.toggle('translate-y-0');
+        }
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate-fade-in-up');
+                    entry.target.style.opacity = 1;
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+    </script>
+</body>
+</html>
